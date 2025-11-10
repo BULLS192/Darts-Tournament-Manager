@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Darts Tournament Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA manifest hook (safe even if unused) -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- iOS full-screen support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="DartsTournament" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>DartsTournament</h1>
+      <p>
+        Step 1: Players → Step 2: Teams → Step 3: Brackets & Boards →
+        Step 4: Mystery Out → Step 5: Big Hits → Step 6: Payouts
+      </p>
+    </div>
+    <button id="toggle-display-mode-btn">Toggle Display Mode</button>
+  </header>
+
+  <!-- STEP 1: PLAYERS -->
+  <section id="players-section">
+    <h2>Step 1 – Players</h2>
+    <form id="player-form">
+      <div class="form-row">
+        <label>First name:
+          <input type="text" id="firstName" required />
+        </label>
+        <label>Last name:
+          <input type="text" id="lastName" required />
+        </label>
+        <label>Nickname:
+          <input type="text" id="nickname" placeholder='Optional, e.g. "BULL.S"' />
+        </label>
+        <label>Gender:
+          <select id="gender" required>
+            <option value="">Select…</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+            <option value="O">Other</option>
+          </select>
+        </label>
+        <button type="submit">Add Player</button>
+      </div>
+    </form>
+
+    <div class="form-row">
+      <button id="load-saved-players-btn">Load Saved Players</button>
+      <button id="clear-saved-players-btn" class="danger">
+        Clear Saved Player DB
+      </button>
+    </div>
+    <p class="note">
+      The Saved Players DB is a simple local database of names, so you don't have
+      to retype them for every tournament.
+    </p>
+
+    <h3>Registered Players</h3>
+    <table id="players-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Display Name</th>
+          <th>Gender</th>
+          <th>Paid?</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Saved Player Database (for future tournaments)</h3>
+    <p class="note">
+      Whenever you add a player, they're also stored in a local Saved Player DB.
+      Next time, you can click “Load Saved Players” to pull them in.
+    </p>
+  </section>
+
+  <!-- STEP 2: TEAMS -->
+  <section id="teams-section">
+    <h2>Step 2 – Build Teams</h2>
+
+    <h3>Option A – Blind Draw (Random Teams of 2)</h3>
+    <button id="generate-teams-btn">Generate Teams (2 players per team)</button>
+    <p class="note">This overwrites existing teams and re-randomizes them.</p>
+
+    <h3>Option B – Manual Team Creation</h3>
+    <form id="manual-team-form">
+      <div class="form-row">
+        <label>Player 1:
+          <select id="manualPlayer1"></select>
+        </label>
+        <label>Player 2:
+          <select id="manualPlayer2"></select>
+        </label>
+        <button type="submit">Add Team</button>
+      </div>
+      <p class="note">Manual teams use players not already in another team.</p>
+    </form>
+
+    <h3>Teams</h3>
+    <table id="teams-table">
+      <thead>
+        <tr>
+          <th>Team #</th>
+          <th>Player 1</th>
+          <th>Player 2</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- SUMMARY BAR -->
+  <section id="summary-section">
+    <div class="summary-bar">
+      <div class="summary-item">
+        <div class="summary-label">Players</div>
+        <div class="summary-value" id="summary-players-total">0</div>
+        <div class="summary-sub">
+          <span id="summary-players-paid">0</span> paid /
+          <span id="summary-players-unpaid">0</span> unpaid
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Teams</div>
+        <div class="summary-value" id="summary-teams-total">0</div>
+        <div class="summary-sub">2 players per team</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Round 1 Matches</div>
+        <div class="summary-value" id="summary-matches-total">0</div>
+        <div class="summary-sub">Winner bracket only</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: BRACKETS, BOARDS, FINALS -->
+  <section id="matches-section">
+    <h2>Step 3 – Brackets & Boards</h2>
+    <div class="form-row">
+      <button id="generate-matches-btn">Generate Winner Bracket</button>
+      <button id="reseed-bracket-btn">Reseed Bracket (Randomize)</button>
+    </div>
+
+    <!-- NEW: view mode selector -->
+    <div class="form-row">
+      <label>Bracket View:
+        <select id="bracket-view-mode">
+          <option value="classic">Classic (Double-Elim View)</option>
+          <option value="knockout">Knockout (Single Bracket View)</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="note">
+      Click a Round 1 team line to assign a specific team number (manual seeding). Click a match box to select the winner.
+      Assign boards per match via dropdown (Boards 1–20).
+    </p>
+
+    <h3>Winner Bracket – Round 1 Matches</h3>
+    <table id="matches-table">
+      <thead>
+        <tr>
+          <th>Match #</th>
+          <th>Team A</th>
+          <th>Team B</th>
+          <th>Board</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Winner Bracket (Visual)</h3>
+    <div id="winners-bracket" class="bracket-container bracket-container-top"></div>
+
+    <h3>Loser Bracket (Visual)</h3>
+    <div id="losers-bracket" class="bracket-container bracket-container-bottom"></div>
+
+    <div class="finals-container">
+      <div class="finals-left">
+        <h3>Step 3b – Finals / King Seat</h3>
+        <div class="finals-matches">
+          <button id="finals-match1-btn">Record Finals Match 1</button>
+          <span id="finals-match1-result"></span>
+        </div>
+        <div class="finals-matches">
+          <button id="finals-match2-btn">Record Finals Match 2 (if needed)</button>
+          <span id="finals-match2-result"></span>
+        </div>
+
+        <div class="finals-summary">
+          <p><strong>King Seat Team:</strong> <span id="king-seat-team">TBD</span></p>
+          <p><strong>Loser Bracket Winner:</strong> <span id="losers-champion-team">TBD</span></p>
+          <p><strong>Champion:</strong> <span id="champion-label">TBD</span></p>
+          <p><strong>Runner-up:</strong> <span id="runnerup-label">TBD</span></p>
+        </div>
+
+        <p class="note" id="finals-summary-note">
+          Finals use king seat rules: the challenger from the loser bracket must beat the king seat team twice.
+        </p>
+      </div>
+
+      <div class="finals-right">
+        <h3>Standings (Positions for All Teams)</h3>
+        <div id="standings-panel"></div>
+
+        <h3>Tournament State</h3>
+        <div class="form-row">
+          <button id="save-tournament-btn">Save Current Tournament</button>
+          <button id="load-tournament-btn">Load Saved Tournament</button>
+        </div>
+        <p class="note">Saved locally in this browser only.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURT ASSIGNMENTS -->
+  <section id="court-assignment-section">
+    <h2>Court Assignments</h2>
+    <p class="note">
+      Shows all active matches that have a board assigned and no winner yet.
+      This is useful as a quick board assignment screen.
+    </p>
+    <table id="court-assignment-table">
+      <thead>
+        <tr>
+          <th>Board</th>
+          <th>Match</th>
+          <th>Teams</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- STEP 4: MYSTERY OUT -->
+  <section id="mystery-out-section">
+    <h2>Step 4 – Mystery Out (Master Out 1–180)</h2>
+    <div class="section-toolbar">
+      <button id="mystery-fullscreen-btn" type="button">Fullscreen</button>
+      <button id="mystery-open-tab-btn" type="button">Open Display Tab</button>
+    </div>
+
+    <form id="mystery-out-form">
+      <div class="form-row">
+        <label>Winning player:
+          <select id="mysteryPlayerSelect"></select>
+        </label>
+        <label>Out number (1–180):
+          <input type="number" id="mysteryOutNumber" min="1" max="180" />
+        </label>
+      </div>
+      <button type="submit">Record Mystery Out</button>
+      <p class="note">
+        Click a number in the board to choose a player right in the table.
+        Numbers with no outs show “No Out”. Only valid Master Out numbers (double/triple/bull finish) are accepted.
+      </p>
+    </form>
+
+    <h3>Mystery Out Board (1–180)</h3>
+    <div id="mystery-out-columns">
+      <div class="mystery-columns">
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-1"></tbody>
+        </table>
+
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-2"></tbody>
+        </table>
+
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-3"></tbody>
+        </table>
+
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-4"></tbody>
+        </table>
+
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-5"></tbody>
+        </table>
+
+        <table class="mystery-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>First Hit</th>
+              <th>Others</th>
+            </tr>
+          </thead>
+          <tbody id="mystery-out-table-6"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">
+      Numbers with no possible Master Out show “No Out”. Possible but unhit numbers are blank until someone hits them.
+    </p>
+  </section>
+
+  <!-- STEP 5: BIG HITS -->
+  <section id="special-shots-section">
+    <h2>Step 5 – Big Hits</h2>
+
+    <form id="feats-form">
+      <div class="form-row">
+        <label>Player:
+          <select id="featPlayerSelect"></select>
+        </label>
+        <label>Big Hit:
+          <select id="featTypeSelect">
+            <option value="">Select…</option>
+            <option value="High-Ton">High-Ton</option>
+            <option value="White Horse">White Horse</option>
+            <option value="9-Mark">9-Mark</option>
+            <option value="Hat-Trick">Hat-Trick</option>
+          </select>
+        </label>
+        <button type="submit">Record Big Hit</button>
+      </div>
+    </form>
+
+    <div id="special-shots-list" class="big-hits-list">
+      No Big Hits recorded yet.
+    </div>
+  </section>
+
+  <!-- STEP 6: PAYOUTS -->
+  <section id="payouts-section">
+    <h2>Step 6 – Payouts</h2>
+
+    <div class="payouts-grid">
+      <div class="payouts-left">
+        <h3>Buy-in & Honey Pot</h3>
+        <div class="form-row">
+          <label>Buy-in per player ($):
+            <input type="number" id="buy-in" min="0" step="0.01" />
+          </label>
+          <label>Honey Pot: min # female players:
+            <input type="number" id="honey-pot-threshold" min="1" value="4" />
+          </label>
+        </div>
+
+        <h3>Percentage Split (of pot after Honey Pot)</h3>
+        <div class="payouts-percents-grid">
+          <label>Mystery Out %
+            <input type="number" id="mo-percent" value="10" />
+          </label>
+          <label>1st %
+            <input type="number" id="first-percent" value="50" />
+          </label>
+          <label>2nd %
+            <input type="number" id="second-percent" value="30" />
+          </label>
+          <label>3rd %
+            <input type="number" id="third-percent" value="10" />
+          </label>
+          <label>4th %
+            <input type="number" id="fourth-percent" value="0" />
+          </label>
+          <label>5th %
+            <input type="number" id="fifth-percent" value="0" />
+          </label>
+          <label>6th %
+            <input type="number" id="sixth-percent" value="0" />
+          </label>
+          <label>Team Out %
+            <input type="number" id="teamout-percent" value="0" />
+          </label>
+        </div>
+
+        <button id="calculate-payouts-btn">Calculate Payouts</button>
+      </div>
+
+      <div class="payouts-middle">
+        <h3>Pot Totals</h3>
+        <p><strong>Total Pot:</strong> <span id="total-pot">$0.00</span></p>
+        <p><strong>Honey Pot:</strong> <span id="honey-pot-amount">$0.00</span></p>
+        <p><strong>Mystery Out:</strong> <span id="mo-amount">$0.00</span></p>
+      </div>
+
+      <div class="payouts-right">
+        <h3>Payout by Position</h3>
+        <ul class="payouts-list">
+          <li><strong>1st:</strong> <span id="first-amount">$0.00</span>
+            <div id="payout-champion" class="payout-team">TBD</div>
+          </li>
+          <li><strong>2nd:</strong> <span id="second-amount">$0.00</span>
+            <div id="payout-second" class="payout-team">TBD</div>
+          </li>
+          <li><strong>3rd:</strong> <span id="third-amount">$0.00</span>
+            <div id="payout-third" class="payout-team">TBD</div>
+          </li>
+          <li><strong>4th:</strong> <span id="fourth-amount">$0.00</span>
+            <div id="payout-fourth" class="payout-team">TBD</div>
+          </li>
+          <li><strong>5th:</strong> <span id="fifth-amount">$0.00</span>
+            <div id="payout-fifth" class="payout-team">TBD</div>
+          </li>
+          <li><strong>6th:</strong> <span id="sixth-amount">$0.00</span>
+            <div id="payout-sixth" class="payout-team">TBD</div>
+          </li>
+          <li><strong>Team Out:</strong> <span id="teamout-amount">$0.00</span>
+            <div id="payout-teamout" class="payout-team">TBD</div>
+          </li>
+        </ul>
+        <p class="note" id="payouts-info"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      DartsTournament – Players, Teams, Double-Elim Brackets (with boards),
+      King Seat Finals, Mystery Out, Big Hits, Payouts, Save/Load, Court Assignments,
+      and full position standings for every team.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

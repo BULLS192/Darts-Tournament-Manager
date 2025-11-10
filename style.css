@@ -1,0 +1,511 @@
+/* Global layout */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+header {
+  background: #1f2937;
+  padding: 16px 24px;
+  border-bottom: 1px solid #374151;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: #9ca3af;
+}
+
+button {
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #f9fafb;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.danger {
+  background: #b91c1c;
+  border-color: #7f1d1d;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #7f1d1d;
+}
+
+/* sections */
+
+section {
+  padding: 16px 24px;
+  border-bottom: 1px solid #1f2937;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+h3 {
+  margin-top: 16px;
+}
+
+/* Forms */
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+label {
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  background: #020617;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th,
+td {
+  border: 1px solid #374151;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+th {
+  background: #020617;
+  text-align: left;
+}
+
+.note {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* SUMMARY BAR */
+
+.summary-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #020617;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.summary-item {
+  min-width: 140px;
+}
+
+.summary-label {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.summary-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* BRACKETS & MATCH BOXES */
+
+.bracket-container {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.bracket-container-top {
+  border-top: 2px solid #22c55e;
+}
+
+.bracket-container-bottom {
+  border-top: 2px solid #ef4444;
+}
+
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bracket-round-title {
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.match-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.match-pair.single {
+  justify-content: center;
+}
+
+.match-box {
+  position: relative;
+  background: #020617;
+  border: 2px solid #4b5563;
+  border-radius: 8px;
+  padding: 6px 8px;
+  min-width: 190px;
+  cursor: pointer;
+}
+
+.match-box:hover {
+  border-color: #3b82f6;
+}
+
+.match-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.team-line {
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.team-line.win {
+  color: #bbf7d0;
+}
+
+.team-line.loss {
+  color: #fecaca;
+}
+
+.match-box select {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* editable team lines (manual seeding) */
+.team-line-editable {
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+/* FINALS */
+
+.finals-matches {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finals-summary p {
+  margin: 2px 0;
+}
+
+.finals-container {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.finals-left,
+.finals-right {
+  flex: 1 1 280px;
+}
+
+/* Payouts */
+
+.payouts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.payouts-left {
+  flex: 1 1 260px;
+}
+
+.payouts-middle {
+  flex: 0 0 200px;
+}
+
+.payouts-right {
+  flex: 1 1 260px;
+}
+
+.payouts-percents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.payouts-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.payouts-list li {
+  margin-bottom: 6px;
+}
+
+.payout-team {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Big Hits */
+
+.big-hits-list ul {
+  margin: 4px 0 0 16px;
+  padding-left: 0;
+}
+
+/* Court assignments */
+
+#court-assignment-table th,
+#court-assignment-table td {
+  font-size: 12px;
+}
+
+/* MYSTERY OUT – larger font, 6 columns */
+
+#mystery-out-columns {
+  max-height: 720px;          /* good for iPad landscape */
+  overflow-y: auto;
+}
+
+.mystery-columns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mystery-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.mystery-table th,
+.mystery-table td {
+  padding: 3px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.mystery-table th {
+  text-align: center;
+}
+
+.mystery-table td:nth-child(1) {
+  width: 30px;
+  text-align: center;
+}
+
+.mystery-table td:nth-child(2),
+.mystery-table td:nth-child(3) {
+  min-width: 80px;
+}
+
+.mystery-table td.no-out {
+  color: #9ca3af;
+}
+
+.mystery-table td.clickable {
+  cursor: pointer;
+  background: #020617;
+}
+
+.mystery-table td.clickable:hover {
+  background: #1f2937;
+}
+
+.mystery-table span.more-names {
+  color: #fde68a;
+  font-size: 10px;
+  cursor: default;
+}
+
+/* DISPLAY MODE (pub view) */
+
+body.display-mode #players-section,
+body.display-mode #teams-section,
+body.display-mode #mystery-out-section,
+body.display-mode #special-shots-section,
+body.display-mode #payouts-section {
+  display: none;
+}
+
+body.display-mode header p {
+  display: none;
+}
+
+body.display-mode #summary-section {
+  border-top: none;
+}
+
+body.display-mode #matches-section {
+  padding-top: 24px;
+}
+
+/* small footer */
+
+footer {
+  padding: 12px 24px 24px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .payouts-percents-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .summary-bar {
+    flex-direction: column;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  header p {
+    flex: initial;
+  }
+
+  /* for smaller screens, we can reduce columns a bit */
+  .mystery-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Toolbar for Mystery Out controls */
+.section-toolbar {
+  margin: 4px 0 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-toolbar button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+/* Mystery Out display-only view (for projector tab) */
+body.mystery-display-only {
+  margin: 0;
+  background: #000;
+}
+
+body.mystery-display-only header,
+body.mystery-display-only #players-section,
+body.mystery-display-only #teams-section,
+body.mystery-display-only #matches-section,
+body.mystery-display-only #special-shots-section,
+body.mystery-display-only #payouts-section,
+body.mystery-display-only #summary-section,
+body.mystery-display-only #court-assignment-section {
+  display: none;
+}
+
+body.mystery-display-only #mystery-out-section {
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  padding: 8px;
+}
+
+body.mystery-display-only #mystery-out-section h2 {
+  text-align: center;
+}
+
+body.mystery-display-only #mystery-out-form {
+  display: none;
+}
+
+/* Bracket view modes: Classic vs Knockout */
+
+body.mode-knockout #losers-bracket,
+body.mode-knockout .finals-container,
+body.mode-knockout #court-assignment-section {
+  display: none;
+}
+
+body.mode-knockout #winners-bracket {
+  border-top: none;
+  padding-top: 4px;
+}
+
+body.mode-knockout .match-box {
+  min-width: 170px;
+  border-color: #1d4ed8;
+}
+
+body.mode-knockout .bracket-round-title {
+  color: #4b5563;
+}
